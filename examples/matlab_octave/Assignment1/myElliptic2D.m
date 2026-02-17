@@ -13,7 +13,7 @@ n = 20;
 F = @(X, Y) pi*(X.^2 + Y.^2) .* sin(pi*X.*Y);
 f = @(X, Y) -(4*pi*sin(pi*X.*Y) + 8*pi^2*X.*Y.*cos(pi*X.*Y) - pi^3*(X.^2+Y.^2).^2.*sin(pi*X.*Y));
 
-[X, Y] = meshgrid(1:m, 1:n);
+[X, Y] = meshgrid(linspace(0, 1, m), linspace(0, 1, n));
 % Add some uniform random noise
 rng(1);
 X = X + 0.25*rand(size(X));
@@ -75,11 +75,11 @@ tic
 G = grad2DCurv(k, X, Y);
 toc
 tic
-L = D*G;
+L = -D*G;
 toc
 
 % Impose boundary conditions
-Robin = robinBC2D(k, m, 1, n, 1, 1, 0);
+Robin = robinBC2D(k, m, 1, n, 1, 0, 1);
 L = L + Robin;
 figure
 spy(L)
