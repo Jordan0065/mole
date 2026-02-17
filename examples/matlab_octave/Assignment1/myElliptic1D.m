@@ -18,16 +18,16 @@ grid = [west west+dx/2 : dx : east-dx/2 east]; % grid
 % Robin boundary conditions
 dc = [0;1];
 nc = [1;0];
-v = [0;2];
+v = [2;1];
 
 L = lap(k, m, dx);  % 1D Mimetic laplacian operator
-U = ones(size(grid))'; % RHS (force function)
+U = ones(m+2,1); % RHS (force function)
 [L0,U0] = addScalarBC1D(L,U,k,m,dx,dc,nc,v); % add BC to system
 U0 = L0\U0;  % Solve a linear system of equations
 u_exact = 0.5 * grid.^2 + 2 * grid - 1.5;
 
 % Plot result
-plot(grid, U0, 'o')
+plot(-grid, U0, 'o')
 hold on
 plot(grid, u_exact)
 legend('Approximated', 'Analytical', 'Location', 'NorthWest')

@@ -15,10 +15,10 @@ o = 7; % -> 9
 % boundary type
 dc = [1;1;1;1;1;1];
 nc = [0;0;0;0;0;0];
-bcl = zeros(n*o,1);
-bcr = zeros(n*o,1);
-bcb = zeros((m+2)*o,1);
-bct = zeros((m+2)*o,1);
+bcl = zeros(n*o,1); %left
+bcr = zeros(n*o,1); %right
+bcb = zeros((m+2)*o,1); %bottom
+bct = zeros((m+2)*o,1); %top
 bcf = 100*ones((n+2)*(m+2),1); % Dirichlet boundary condition
 bcz = zeros((n+2)*(m+2),1);
 v = {bcl;bcr;bcb;bct;bcf;bcz};
